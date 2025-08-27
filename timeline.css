@@ -1,0 +1,633 @@
+body, html {
+  margin: 0;
+  height: 100%;
+  font-family: 'Clash Grotesk', sans-serif;
+  background: black;
+  overflow: hidden;
+}
+
+.pro {
+  color: gray;
+}
+
+.back-button {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: #007bff;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  z-index: 10000;
+  transition: background 0.2s;
+}
+
+.back-button:hover {
+  background: #0056b3;
+}
+
+/* Top scroll bar */
+.top-scrollbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 6px;
+  width: 100%;
+  background: #eee;
+  z-index: 9999;
+}
+
+.top-scrollbar-progress {
+  height: 100%;
+  width: 0%;
+  background: #007bff;
+  transition: width 0.1s ease-out;
+}
+
+.timeline-container {
+  display: flex;
+  height: 100vh;
+  gap: 40px;
+  box-sizing: border-box;
+}
+
+.days-nav {
+  flex-shrink: 0;
+  width: 160px;
+  margin-left: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  text-align: left;
+  user-select: none;
+  background: black;
+  padding: 40px 0;
+}
+
+.days-nav ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.days-nav li {
+  font-size: 1.08rem;
+  color: gray;
+  margin-bottom: 11px;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+  transition: color 0.2s, font-weight 0.2s;
+  cursor: pointer;
+  text-align: left;
+}
+
+.days-nav li.active {
+  font-weight: 950;
+  color: white;
+  font-size: 2.42rem;
+}
+
+.days-nav a {
+  text-decoration: none;
+}
+
+.headline {
+  flex: 0 0 300px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  text-align: center;
+  margin-left: 50px;
+  user-select: none;
+  align-items: center;
+  background: black;
+  padding: 40px 0;
+}
+
+.headline h2 {
+  margin: 0;
+  font-size: 4.5rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: white;
+}
+
+.year {
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -1px;
+  color: gray;
+  margin-top: 0;
+}
+
+.main-content {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  height: 100vh;
+  padding: 20px 40px 20px 50px;
+  background: white;
+  box-sizing: border-box;
+}
+
+.main-content::-webkit-scrollbar {
+  display: none;
+}
+
+.day-1 {
+  border: dashed;
+  margin-bottom: 20px;
+  overflow-x: hidden;
+  padding: 20px;
+  position: relative;
+}
+
+.day-1 h1 {
+  font-size: 40px;
+  text-align: center;
+}
+
+
+.day-1-p1, .day-1-p2, .day-1-p3 {
+  font-family: 'Clash Grotesk', sans-serif;
+  font-size: 20px;
+  text-align: justify;
+  line-height: 30px;
+}
+
+.day-1-p4 {
+  text-align: center;
+  font-size: 18px;
+}
+
+.day-1-p7 {
+  text-align: center;
+  font-size: 20px;
+  text-align: justify;
+}
+
+.datasetdivs {
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  gap: 5px;
+}
+
+.dataset-info{
+  max-width: 100%;
+  background-color: #007bff;
+  color: white;
+  padding: 1rem;
+  box-sizing: border-box;
+  overflow-wrap: break-word;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+
+.dataset-images{
+  background-color: rgb(83, 102, 131);
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  align-items:center;
+  max-width: 100%;
+  height: 300px;
+}
+
+.box-1{
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.box-2{
+  display: flex;
+  flex-direction: column;
+   gap: 10px;
+}
+
+.dataset-images-wrapper{
+  margin-top: 20px;
+  display: flex;
+  gap: 20px;
+  height: 400px;
+  width: 100%;
+}
+
+/* Left images 50% width */
+.dataset-images{
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* 2 x 2 grid */
+  gap: 10px;
+  height: 100%;
+  width: 50%;
+  background-color: rgb(83, 102, 131);
+  padding: 10px;
+  box-sizing: border-box;
+   overflow: visible; 
+}
+
+.dataset-images img{
+  cursor: pointer;
+  width: 100%;  /* fill grid cell */
+  height: 120px;
+  object-fit: contain;
+  position: relative; 
+
+}
+
+/* Right details 50% width */
+.dataset-details{
+  width: 50%;
+  overflow-y: auto; /* scrollable */
+  border-left: 1px solid #ccc;
+  padding-left: 15px;
+  box-sizing: border-box;
+  scrollbar-width: none;
+}
+
+.dataset-details > div{
+  min-height: 80px;
+  margin-bottom: 20px;
+  padding: 10px;
+  border: 1px dashed gray;
+}
+
+.dataset-images img {
+  position: relative; /* needed for tooltip positioning */
+  cursor: pointer;
+}
+
+/* Tooltip using pseudo-element */
+.dataset-images img::after {
+  content: attr(alt);       /* Use alt text */
+  position: absolute;
+  bottom: 130%;             /* above the image */
+  left: 50%;
+  transform: translateX(-50%) scale(0);
+  background: #333;
+  color: #fff;
+  padding: 6px 10px;
+  border-radius: 5px;
+  white-space: nowrap;
+  font-size: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+  z-index: 10;
+}
+
+/* Pop animation on hover */
+.dataset-images img:hover::after {
+  transform: translateX(-50%) scale(1.2);
+  opacity: 1;
+}
+.atc-head, .atc-cat, .obs-title {
+  color: white;
+  text-align: center;
+  background-color: black;
+}
+
+.list, .ex-list {
+  /* list-style: none; */
+  margin: 0 auto;
+  padding: 0;
+  width: fit-content;
+  font-size: 18px;
+}
+
+.ex-list li {
+  margin: 6px 0;
+  font-size: 18px;
+}
+
+.cat-list {
+  margin: 0 auto;
+  width: 700px;
+  text-align: justify;
+}
+
+.cat-list li {
+  list-style-position: inside;
+  font-family: 'Clash Grotesk', sans-serif;
+  font-size: 20px;
+}
+
+.grp-title {
+  background-color: coral;
+  display: inline;
+  padding: 0 10px;
+  font-family: 'Clash Grotesk', sans-serif;
+  font-weight: bold;
+}
+
+.table-container {
+  width: 90%;
+  margin: 1rem auto;
+  font-family: Arial, sans-serif;
+}
+
+.toggle-btn {
+  cursor: pointer;
+  display: inline-block;
+  background: black;
+  padding: 5px;
+  color: white;
+  font-size: 14px;
+  font-family: 'Clash Grotesk', sans-serif;
+  margin-left: 10PX;
+}
+
+.table-wrapper {
+  margin-top: 1rem;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease;
+}
+
+.table-wrapper table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: center;
+}
+
+.table-style {
+  border-collapse: collapse;
+  margin: 20px auto;
+}
+
+.table-style th, .table-style td {
+  border: 1px solid black;
+  padding: 10px 24px;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  font-size: 16px;
+}
+
+.table-style th {
+  font-weight: bold;
+}
+
+#toggleScreenshots {
+  display: none;
+}
+
+#toggleScreenshots + label {
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 10px;
+  display: inline;
+}
+
+#toggleScreenshots + label + #screenshots {
+  max-height: 2000px;
+  overflow: hidden;
+  transition: max-height 0.5s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  padding: 0 20px; /* Add horizontal padding */
+  box-sizing: border-box; /* include padding in width */
+}
+
+#screenshots img {
+  width: 700px;       /* fill container width */
+  height: auto;
+  object-fit: cover;/* optional: slightly rounded corners */
+}
+
+.gallery-container {
+  width: 80%;
+  margin: 20px auto;
+  text-align: center;
+  font-family: Arial, sans-serif;
+}
+
+.toggle-button {
+  background-color: black;
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  margin-bottom: 15px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.screenshots {
+  display: none; /* hide by default */
+  flex-direction: column;
+  flex-wrap: wrap;
+  gap: 15px;
+  justify-content: center;
+  align-items: center;
+}
+
+.screenshots.active {
+  display: flex;
+}
+
+.screenshots img {
+  max-width: 100%;
+  max-height: 200px;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+  border: 1px dotted black;
+}
+
+.screenshots img:hover {
+  transform: scale(1.05);
+}
+
+  table.comparison-table {
+    width: 60%;
+    border-collapse: collapse;
+    margin: 20px auto;
+  }
+  table.comparison-table th, table.comparison-table td {
+    border: 1px solid black;
+    padding: 12px 20px;
+    text-align: center;
+  }
+  table.comparison-table th {
+    font-weight: bold;
+  }
+  .day-2{
+  border: dashed;
+  margin-bottom: 20px;
+  overflow-x: hidden;
+  padding: 20px;
+  position: relative;
+  }
+
+.day-2 p{
+  font-family: 'Clash Grotesk';
+  font-size: 20px;
+  text-align: justify;
+}
+
+
+.day-2 h1 {
+  font-size: 40px;
+  text-align: center;
+}
+
+  .day-3, .day-4, .day-5, .day-6, .day-7, .day-8 {
+  height: 100vh;
+  border: dashed;
+  margin-bottom: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+}
+
+  /* Medium screens (laptops/tablets <= 1200px) */
+@media (max-width: 1200px) {
+  .dataset-images-wrapper {
+    flex-direction: column;
+    height: auto;
+  }
+  .dataset-images,
+  .dataset-details {
+    width: 100%;
+    height: auto;
+  }
+  .dataset-images img {
+    height: 100px;
+  }
+  table.comparison-table {
+    width: 80%;
+    font-size: 14px;
+  }
+}
+
+/* Tablets and large phones (<= 950px) */
+@media (max-width: 950px) {
+  .timeline-container {
+    flex-direction: column;
+    height: auto;
+    gap: 20px;
+  }
+  .days-nav,
+  .headline {
+    display: none;
+  }
+  .main-content {
+    width: 100%;
+    padding: 10px;
+    height: auto;
+    overflow: visible;
+  }
+  .day-1 h1,
+  .day-2 h1 {
+    font-size: 28px;
+  }
+  .day-1-p1,
+  .day-1-p2,
+  .day-1-p3,
+  .day-2 p {
+    font-size: 16px;
+    line-height: 24px;
+  }
+  .dataset-images-wrapper {
+    flex-direction: column;
+    gap: 15px;
+    height: auto;
+  }
+  .dataset-images {
+    grid-template-columns: 1fr; /* stack images vertically */
+    width: 100%;
+    height: auto;
+  }
+  .dataset-images img {
+    height: auto;
+    max-height: 150px;
+  }
+  .dataset-details {
+    width: 100%;
+    border-left: none;
+    padding-left: 0;
+  }
+  table.comparison-table {
+    width: 100%;
+    font-size: 12px;
+  }
+  .screenshots img {
+    max-width: 90%;
+    height: auto;
+  }
+}
+
+/* Mobile phones (<= 600px) */
+@media (max-width: 600px) {
+  body,
+  html {
+    overflow: auto;
+    background: white;
+    padding: 0;
+    margin: 0;
+  }
+  .main-content {
+    padding: 0 10px;
+  }
+  .day-1 h1,
+  .day-2 h1 {
+    font-size: 24px;
+  }
+  .day-1-p1,
+  .day-1-p2,
+  .day-1-p3,
+  .day-2 p {
+    font-size: 14px;
+    line-height: 22px;
+  }
+  .datasetdivs {
+    flex-direction: column;
+    gap: 10px;
+  }
+  .dataset-info,
+  .dataset-images {
+    width: 100%;
+    padding: 8px;
+  }
+  .dataset-images img {
+    height: auto;
+    max-height: 120px;
+  }
+  .dataset-images {
+  grid-template-columns: 1fr 1fr; /* 2 x 2 grid */
+}
+  table.comparison-table {
+    width: 100%;
+    font-size: 10px;
+    overflow-x: auto;
+    display: block;
+  }
+  .table-style th,
+  .table-style td {
+    padding: 6px 8px;
+    font-size: 12px;
+  }
+  .screenshots img {
+    max-width: 95%;
+    height: auto;
+  }
+  /* Optional: smaller margin on mobile */
+  ul, ol, .list, .ex-list, .cat-list {
+    margin-top: 12px;
+  }
+
+}

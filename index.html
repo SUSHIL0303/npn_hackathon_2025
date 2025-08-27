@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Days Grid Layout</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://api.fontshare.com/v2/css?f[]=excon@900&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=excon@900&display=swap" rel="stylesheet">
+  </head>
+<body>
+  <h1 class="logo">NPN HACKATHON SOLUTION</h1>
+  <div class="image-container">
+		<div class="image active" id="about-npn">
+        <p class="npn-program">NPN HACKATHON<br>BY CTS</p>
+      <span>HACKATHON BY CTC</span>
+		</div>
+
+		<div class="image">
+      <p>Sales analysis and forecasting for Pharmaceutical</p>
+      <p >Pharma sales analysis and forecasting involve the
+            use of data analytics to understand past sales
+            performance, identify trends, and predict future
+            sales. This helps pharmaceutical companies
+            optimize their sales strategies, inventory
+            management, and resource allocation. Time series
+            forecasting involves predicting unknown values
+            based on historical data patterns. It’s particularly
+            useful for scenarios where data is collected over
+            time, such as sales.
+
+      </p>
+			<span>PROBLEM STATEMENT</span>
+		</div>
+
+		<div class="image">
+      <span>SOLUTION</span>
+		</div>
+
+		<div class="image">
+			<span>IMPACT</span>
+		</div>
+		<div class="image">
+			<span>TEAM</span>
+		</div>
+	</div>
+
+
+
+  <section class="grid-container">
+    <div class="grid-box">
+      <div class="main-text">DAY 01</div>
+      <div class="info-panel" id="info1">
+        <p>UNDERSTANDING THE PROBLEM STATEMENT.</p><br>
+        <a href="timeline.html#day1">READ MORE</a>
+      </div>
+      <div class="label">Aug 20 Wednesday</div>
+    </div>
+
+    <div class="grid-box">
+      <div class="main-text">DAY 02</div>
+      <div class="info-panel" id="info2">
+        <p>EXPLORING THE GIVEN DATASET FOR UNDERSTANDING</p><br>
+        <a href="timeline.html#day2">READ MORE</a>
+      </div>
+      <div class="label">Aug 21 Thursday</div>
+      
+    </div>
+    <div class="grid-box">
+      <div class="main-text">DAY 03</div>
+      <div class="info-panel" id="info3">
+        <p>DATA CLEANING AND PREPARATION FOR MODEL TRAINING</p><br>
+        <a href="timeline.html#day3">READ MORE</a>
+      </div>
+      <div class="label">Aug 22 Friday</div>
+      
+    </div>
+    <div class="grid-box">
+      <div class="main-text">DAY 04</div>
+      <div class="info-panel" id="info4">
+        <p>TRAINING DIFFERENT MODELS AND PERFORMANCE EVALUATION</p><br>
+        <a href="timeline.html#day4">READ MORE</a>
+      </div>
+      <div class="label">Aug 23 Saturday</div>
+      
+    </div>
+    <div class="grid-box">
+      <div class="main-text">DAY 05</div>
+      <div class="info-panel" id="info5">
+        <p>FINDING BEST MODELS FOR FORECASTING</p><br>
+        <a class="special" href="timeline.html#day5">READ MORE</a>
+      </div>
+      <div class="label">Aug 24 Sunday</div>
+      
+    </div>
+    <div class="grid-box">
+      <div class="main-text">DAY 06</div>
+      <div class="info-panel" id="info6"><br>
+        <p>DATAWAREHOUSE DEPLOYMENT USING AWS CLOUD</p><br>
+        <a href="timeline.html#day6">READ MORE</a>
+      </div>
+      <div class="label">Aug 25 Monday</div>
+    </div>
+    <div class="grid-box">
+      <div class="main-text">DAY 07</div>
+      <div class="info-panel" id="info7">
+        <p>POWER BI USER INTERFACE DESIGN FOR SALES ANALYSIS</p><br>
+        <a href="timeline.html#day7">READ MORE</a>
+      </div>
+      <div class="label">Aug 26 Tuesday</div>
+    </div>
+    <div class="grid-box">
+      <div class="main-text">DAY 08</div>
+      <div class="info-panel" id="info8">
+        <p>FINAL OUTCOME FOR SALES ANALYSIS AND FORECASTING</p><br>
+        <a href="timeline.html#day8">READ MORE</a>
+      </div>
+      <div class="label">Aug 27 Wednesday</div>
+      
+    </div>
+  </section>
+
+  <script>
+    const gridBoxes = document.querySelectorAll('.grid-box');
+
+    gridBoxes.forEach(box => {
+      box.addEventListener('click', () => {
+        // Remove 'active' from all boxes
+        gridBoxes.forEach(b => b.classList.remove('active'));
+
+        // Add 'active' to the clicked box
+        box.classList.add('active');
+      });
+    });
+
+      // SECTION 1: Image expand gallery (add this!)
+    const images = document.querySelectorAll('.image-container .image');
+
+document.querySelector('.image-container')?.addEventListener('click', (e) => {
+  const clicked = e.target.closest('.image');
+  if (!clicked) return;
+
+  // If clicked image is already active, remove active class to close it
+  if (clicked.classList.contains('active')) {
+    clicked.classList.remove('active');
+  } else {
+    // Otherwise, remove 'active' from all images and add active to clicked
+    images.forEach(img => img.classList.remove('active'));
+    clicked.classList.add('active');
+  }
+});
+  </script>
+</body>
+</html>

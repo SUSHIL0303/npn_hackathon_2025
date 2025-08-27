@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fixed Columns Timeline</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="timeline.css" />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-grotesk@400&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="top-scrollbar">
+    <div class="top-scrollbar-progress" id="scrollbar-progress"></div>
+  </div>
+
+  <div class="timeline-container">
+    <nav class="days-nav">
+      <p class="pro">PROGRESS</p>
+      <ul>
+        <a href="#day1"><li data-day="1" class="active">DAY 01</li></a>
+        <a href="#day2"><li data-day="2">DAY 02</li></a>
+        <a href="#day3"><li data-day="3">DAY 03</li></a>
+        <a href="#day4"><li data-day="4">DAY 04</li></a>
+        <a href="#day5"><li data-day="5">DAY 05</li></a>
+        <a href="#day6"><li data-day="6">DAY 06</li></a>
+        <a href="#day7"><li data-day="7">DAY 07</li></a>
+        <a href="#day8"><li data-day="8">DAY 08</li></a>
+      </ul>
+    </nav>
+
+    <div class="headline">
+      <h2 id="headline-date">AUG 21</h2>
+      <p class="year" id="headline-year">2025</p>
+    </div>
+
+    <div class="main-content" id="main-content">
+      <!-- DAY 1 -->
+      <div class="day-1" id="day-1">
+        <h1>UNDERSTANDING THE PROBLEM STATEMENT AND DATASET</h1>
+        <p class="day-1-p1">
+          We understand that pharmaceutical sales forecasting is a challenging task because sales patterns are influenced by multiple complex factors such as seasonal demand, health trends, regulatory changes, and sudden market disruptions. Traditional forecasting methods that rely only on historical data are often not sufficient, as they fail to capture these dynamic fluctuations.
+        </p>
+
+        <h1>ABOUT THE DATASET</h1>
+        <div class="datasetdivs">
+          <div class="dataset-info">
+            <p class="day-1-p2">
+              The pharmaceutical sales dataset contains six years of sales records from 
+              <span style="background-color: black; padding: 4px;">2014-2019</span> collected from a POS system. From the original 
+              <span style="background-color: black; padding: 4px;">6,00,000</span> transactions, 57 drugs were selected and classified into 
+              <span style="background-color: #ffae00; color: black; padding: 4px;">8 ATC categories</span>, such as anti-inflammatory drugs, psycholeptics, analgesics, and antihistamines. The dataset includes details like date, time, drug name, and quantity sold, and is resampled into hourly, daily, weekly, and monthly intervals. It has already been preprocessed with missing value imputation and outlier treatment, making it clean for analysis. This dataset is useful for studying sales patterns, seasonality, and demand fluctuations across different drug categories.
+            </p>
+          </div>
+        </div>
+
+        <div class="dataset-images-wrapper">
+          <!-- Left side images -->
+          <div class="dataset-images">
+            <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;text-align: center;">
+              <img id="saleshourly" class="csv-img" 
+              src="images/csv-photo.svg" 
+              alt="Hourly CSV" 
+              style="display: block; max-width: 90px"/>
+              <p style="margin: 0;">HOURLY SALES</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;text-align: center;">
+              <img  style="display: block; max-width: 90px" id="salesdaily" class="csv-img" src="images/csv-photo.svg" alt="Daily CSV"/>
+              <p style="margin: 0;">DAILY SALES</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;text-align: center;">
+              <img style="display: block; max-width: 90px" id="salesweekly" class="csv-img" src="images/csv-photo.svg" alt="Weekly CSV"/>
+              <p style="margin: 0;">WEEKLY SALES</p>
+            </div>
+            <div style="display: flex; flex-direction: column; align-items: center; justify-content: center;text-align: center;">
+              <img  style="display: block; max-width: 90px" id="salesmonthly" class="csv-img" src="images/csv-photo.svg" alt="Monthly CSV"/>
+              <p style="margin: 0;">MONTHLY SALES</p>
+            </div>
+          </div>
+
+          <!-- Right side details -->
+          <div class="dataset-details">
+            <div id="saleshourly-div">
+              <h2>Hourly Dataset</h2>
+              <li>TOTAL ROWS: 50532</li>
+              <li>TOTAL COLOUMNS: 13</li>
+            </div>
+            <div id="salesdaily-div">
+              <h2>Daily Dataset</h2>
+              <li>TOTAL ROWS: 2106</li>
+              <li>TOTAL COLOUMNS: 13</li>
+            </div>
+            <div id="salesweekly-div">
+              <h2>Weekly Dataset</h2>
+              <li>TOTAL ROWS: 302</li>
+              <li>TOTAL COLOUMNS: 9</li>
+            </div>
+            <div id="salesmonthly-div">
+              <h2>Monthly Dataset</h2>
+              <li>TOTAL ROWS: 70</li>
+              <li>TOTAL COLOUMNS: 9</li>
+            </div>
+          </div>
+        </div>
+
+        <p style="text-align: right; margin: 0;">
+          <a style="text-decoration: none; font-family: 'Clash Grotesk'; color: black; font-size: 12px; letter-spacing: 5px;" 
+             href="https://www.kaggle.com/datasets/milanzdravkovic/pharma-sales-data" target="_blank">
+             LEARN MORE ABOUT DATASOURCE&#8599;
+          </a>
+        </p>
+
+        <h1 class="atc-head">WHAT IS ATC CATEGORIES ?</h1>
+        <p class="day-1-p3">
+          The ATC (Anatomical Therapeutic Chemical) classification system groups medicines based on the part of the body they act on and their therapeutic use. It organizes drugs into hierarchical levels from broad categories (like the nervous system) down to specific chemical substances. This helps to easily identify and compare medicines by their function and effects.
+        </p>
+        <p class="day-1-p4">ATC = Anatomical Therapeutic Chemical Classification System</p>
+
+        <div class="list">
+          <li>It is a WHO standard system for classifying medicines.</li>
+          <li>Each medicine is assigned a code that explains</li>
+          <li>Anatomical group where it acts in the body.</li>
+          <li>Therapeutic use what it treats.</li>
+          <li>Chemical subgroup what type of chemical it is.</li>
+        </div>
+
+        <p style="text-align: center; font-size: 18px">
+          <span style="font-weight: bold;">EXAMPLE :</span> Paracetamol (Dolo 650, Crocin, etc.) → ATC code N02BE01.
+        </p>
+
+        <div class="ex-list">
+          <li><span style="background-color: black; color: white; padding-left: 10px; padding-right: 10px">N</span> --> Nervous system</li>
+          <li><span style="background-color: black; color: white; padding-left: 5px; padding-right: 7px">02</span> --> Analgesics (pain relief)</li>
+          <li><span style="background-color: black; color: white; padding-left: 11px; padding-right: 11px">B</span> --> Other analgesics & antipyretics</li>
+          <li><span style="background-color: black; color: white; padding-left: 10px; padding-right: 12px">E</span> --> Anilides subgroup</li>
+          <li><span style="background-color: black; color: white; padding-left: 5px; padding-right: 10px">01</span> --> Specific chemical (Paracetamol)</li>
+        </div>
+
+        <p style="text-align: right;">
+          <a style="text-decoration: none; font-family: 'Clash Grotesk'; color: black; font-size: 12px; letter-spacing: 5px;" 
+             href="https://en.wikipedia.org/wiki/Anatomical_Therapeutic_Chemical_Classification_System" target="_blank">
+             GET MORE INSIGHTS ABOUT ATC&#8599;
+          </a>
+        </p>
+
+        <h2 class="atc-cat">NUMBER OF ATC CATEGORIES IN OUR DATASET</h2>
+        
+        <p style="font-family: 'Clash Grotesk'; font-size: 20px;">
+          Our dataset contains 8 ATC categories, which are major groups of drugs classified by the organ or system they act on and their therapeutic purpose. These categories include around 57 different drug types with varying uses and effects.
+        </p>
+       
+        <div class="cat-list"> <ol> <li>M01AB - Anti-inflammatory and antirheumatic products, non-steroids, Acetic acid derivatives and related substances.</li> <li>M01AE - Anti-inflammatory and antirheumatic products, non-steroids, Propionic acid derivatives.</li> <li>N02BA - Other analgesics and antipyretics, Salicylic acid and derivatives.</li> <li>N02BE/B - Other analgesics and antipyretics, Pyrazolones and Anilides.</li> <li>N05B - Psycholeptics drugs, Anxiolytic drugs.</li> <li>N05C - Psycholeptics drugs, Hypnotics and sedatives drugs.</li> <li>R03 - Drugs for obstructive airway diseases.</li> <li>R06 - Antihistamines for systemic use.</li> </ol> </div> <h3 class="grp-title">WHY IT's GROUPED ?</h3> <div class="cat-list"> <ol style="margin-top: 10; padding: 0"> <li style="font-family: 'Clash Grotesk'; font-size: 20px">Standardization → Thousands of brands exist (Paracetamol = Dolo, Crocin, Calpol, etc.), but all are the same chemical. ATC lets us group them together</li> <li style="font-family: 'Clash Grotesk'; font-size: 20px;">International Comparisons → Sales can be compared across countries even if brand names differ.</li> </ol> </div>
+        <h2 class="atc-cat">DATASET STRUCTURE</h2>
+        <p style="font-size: 20px;">The dataset contains hundreds of thousands of rows, where each row represents a single sales transaction or a summarized record for a given time period (e.g., daily, weekly, or monthly).<span class="toggle-btn" onclick="toggleTable()">Show Table</span></p>
+        
+        <div class="table-container"> <div class="table-wrapper" id="hiddenTable">
+          <table style="margin-bottom: 20px;" border="1" cellpadding="8" cellspacing="0">
+            <thead> 
+              <tr> 
+                <th>DATUM</th> 
+                <th>M01AB</th> 
+                <th>M01AE</th> 
+                <th>N02BA</th> 
+                <th>N02BE/B</th> 
+                <th>N05B</th> 
+                <th>N05C</th> 
+                <th>R03</th> 
+              </tr> </thead> 
+              <tbody> <tr> 
+                <td>2025-08-01</td>
+                <td>123</td> 
+                <td>456</td> 
+                <td>78</td> 
+                <td>90</td> 
+                <td>23</td> 
+                <td>56</td> 
+                <td>12</td> 
+              </tr> </tbody> 
+            </table> 
+            <li>Date/Time (date and possibly time of the sale) <li>Drug Name (brand/generic)</li> 
+            <li>Drug Code/ATC Category</li> <li>Quantity Sold</li> 
+          </div> 
+        </div> 
+            <p style="display: flex; justify-content: space-between; align-items: center; margin: 0;">
+              <a href="saleshourly.csv" download style="font-size: 16px; color: white; text-decoration: none; background-color: black; display: inline-block; padding: 1px 12px; border-radius: 2px;margin-top:10px"> Download </a> 
+              <a href="https://www.kaggle.com/datasets/milanzdravkovic/pharma-sales-data?select=saleshourly.csv" target="_blank" style="text-decoration: none; color: black;">saleshourly.csv</a> 
+            </p> 
+            <p style="display: flex; justify-content: space-between; align-items: center; margin: 0;"> 
+              <a href="salesdaily.csv" download style="font-size: 16px; color: white; text-decoration: none; background-color: black; display: inline-block; padding: 1px 12px; border-radius: 2px;margin-top:10px"> Download </a> 
+              <a href="https://www.kaggle.com/datasets/milanzdravkovic/pharma-sales-data?select=salesdaily.csv" target="_blank" style="text-decoration: none; color: black;">salesdaily.csv</a> 
+            </p> <p style="display: flex; justify-content: space-between; align-items: center; margin: 0;"> 
+              <a href="salesweekly.csv" download style="font-size: 16px; color: white; text-decoration: none; background-color: black; display: inline-block; padding: 1px 12px; border-radius: 2px;margin-top:10px"> Download </a> 
+              <a href="https://www.kaggle.com/datasets/milanzdravkovic/pharma-sales-data?select=salesweekly.csv" target="_blank" style="text-decoration: none; color: black;">salesweekly.csv</a> 
+            </p> 
+            <p style="display: flex; justify-content: space-between; align-items: center; margin: 0;"> 
+              <a href="salesmonthly.csv" download style="font-size: 16px; color: white; text-decoration: none; background-color: black; display: inline-block; padding: 1px 12px; border-radius: 2px; margin-top:10px">Download</a> 
+              <a href="https://www.kaggle.com/datasets/milanzdravkovic/pharma-sales-data?select=salesmonthly.csv" target="_blank" style="text-decoration: none; color: black;">salesmonthly.csv</a>
+            </p> <h1 class="obs-title">WHAT WE OBSERVED ?</h1> 
+            <p class="day-1-p7">We observed inconsistencies in the sales data, such as mismatched monthly and daily sales for January 2017, and misaligned reporting periods across daily, weekly, and monthly data. To address this, we plan to align time coverage, fix aggregation errors, and use hierarchical forecasting to handle shop-specific data limitations.</p>
+        <h3 style="background-color:#ffae00; display:inline-block">DIFFERENT DATE FORMAT</h3>
+        <li style="font-size: 20px;">The files use inconsistent date formats, which can complicate merging and analysis.</li> <table class="table-style"> <tr> <th>FILES</th> <th>SAMPLE DATE FORMAT</th> <th>EXAMPLE</th> </tr> <tr> <td>salesdaily.csv</td> <td>m/d/yyyy</td> <td>1/2/2014</td> </tr> <tr> <td>salesweekly.csv</td> <td>m/d/yyyy</td> <td>1/5/2014</td> </tr> <tr> <td>salesmonthly.csv</td> <td>yyyy-mm-dd</td> <td>2014-01-31</td> </tr> </table>
+        <!-- Screenshot toggle section -->
+        <div class="gallery-container">
+          <button class="toggle-button">Show Screenshots</button>
+          <div class="screenshots">
+            <img src="images/ss1.png" alt="Screenshot 1">
+            <img src="images/ss2.png" alt="Screenshot 2">
+          </div>
+        </div>
+
+
+
+        <h3 style="background-color:#e35151; display:inline-block">DATA INCONSISTENCY</h3>
+        <li  style="font-size: 20px;">There are data inconsistencies, such as January 2017 showing daily sales but the monthly sales data for that month is zero,indicating errors in aggregation.</li>
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>METRIC</th>
+              <th>SALESDAILY.CSV SUM (JAN 2017)</th>
+              <th>SALESMONTHLY.CSV (JAN 2017)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>M01AB</td><td>181.90</td><td>0.0</td></tr>
+            <tr><td>M01AE</td><td>150.99</td><td>0.0</td></tr>
+            <tr><td>N02BA</td><td>191.27</td><td>0.0</td></tr>
+            <tr><td>N02BE</td><td>1439.36</td><td>0.0</td></tr>
+            <tr><td>N05B</td><td>443.75</td><td>1.0</td></tr>
+            <tr><td>N05C</td><td>34.17</td><td>0.0</td></tr>
+            <tr><td>R03</td><td>196.41</td><td>0.0</td></tr>
+            <tr><td>R06</td><td>61.75</td><td>0.0</td></tr>
+          </tbody>
+        </table>
+        <div class="gallery-container">
+          <button class="toggle-button">Show Screenshots</button>
+          <div class="screenshots">
+            <img src="images/ss3.png" alt="Screenshot 1">
+          </div>
+        </div>
+
+        <h3 style="background-color:#0b7eae; display:inline-block">SHOP SPECIFIC DATASET</h3>
+        <li  style="font-size: 20px;">Shop-specific sales records do not cover all medicines available in other pharmacies, making it difficult to generalize findings or perform item-level forecasting for different stores.</li>
+       <img style="margin: 0 auto; display: block; width: 400px" src="images/pharmacy img.avif" alt="Pharmacy Image" />
+        <h3 style="background-color:#50b68b; display:inline-block">LIMITED DRUGS</h3>
+        <li  style="font-size: 20px;">Some data categories may be underrepresented, and not all drug types are equally tracked across stores.</li>
+        <img style="margin: 0 auto; display: block; width: 400px" src="images/drugs.jpg" alt="Pharmacy Image" />
+        <h3 style="background-color:#357e5f; display:inline-block">EXECESSIVE DECIMAL PRECISION</h3>
+        <li  style="font-size: 20px;">Many quantitative fields have unnecessarily large numbers of digits after the decimal, which can create confusion or reduce readability during reporting and analysis.</li>
+        <table border="1" cellpadding="8" cellspacing="0" style="border-collapse: collapse; width: 60%; margin: 20px auto; text-align: center; font-family: Arial, sans-serif;">
+          <thead>
+            <tr>
+              <th>FILE</th>
+              <th>MAX DECIMAL PLACES FOUND</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>saleshourly.csv</td>
+              <td>6</td>
+            </tr>
+            <tr>
+              <td>salesdaily.csv</td>
+              <td>6</td>
+            </tr>
+            <tr>
+              <td>salesweekly.csv</td>
+              <td>6</td>
+            </tr>
+            <tr>
+              <td>salesmonthly.csv</td>
+              <td>3</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="gallery-container">
+          <button class="toggle-button">Show Screenshots</button>
+          <div class="screenshots">
+            <img src="images/ss4.png" alt="Screenshot 1">
+          </div>
+        </div>
+
+
+      </div> <!-- end of day-1 -->
+
+      <!-- day-2 -->
+      <div class="day-2" id="day-2">
+        <h1>EXPLORATORY DATA ANALYSIS</h1>
+        <p>The exploratory analysis revealed clear seasonal and cyclical sales patterns, with some categories showing strong fluctuations over time. Relationships between product categories were identified, indicating co-trending behaviors likely due to related therapeutic uses. These insights highlight opportunities for targeted marketing, inventory planning, and further time-based forecasting to optimize pharmaceutical sales strategies.</p>
+        <h1 style="text-align:center; background-color:black;color:white">OUR OBSERVATION</h2>
+           <h3 style="background-color:#ffae00; display:inline-block">DATE RANGE AND QUALITY CHECKS</h3>
+           <li>The datasets cover the entire period from 2014 to 2019 without missing dates or errors. This means the data is complete and reliable for analysis.</li>
+            <h3 style="background-color:#3338A0; display:inline-block">SUMMARY STATISTICS</h3>
+            <li>Among the drug categories, N02BE (a type of analgesic) sells the most on average daily, followed by N05B (psycholeptics).</li>
+            <li>Most categories have sales that are skewed right, meaning many days with low sales and some days with very high spikes.</li>
+            <table style="border-collapse: collapse; width: 100%; margin-top: 20px; font-family: Arial, sans-serif; border: 1px solid black;">
+  <thead>
+    <tr style="background-color: #4CAF50; color: white;">
+      <th style="border: 1px solid black; padding: 8px;">Statistic</th>
+      <th style="border: 1px solid black; padding: 8px;">M01AB</th>
+      <th style="border: 1px solid black; padding: 8px;">M01AE</th>
+      <th style="border: 1px solid black; padding: 8px;">N02BA</th>
+      <th style="border: 1px solid black; padding: 8px;">N02BE/B</th>
+      <th style="border: 1px solid black; padding: 8px;">N05B</th>
+      <th style="border: 1px solid black; padding: 8px;">N05C</th>
+      <th style="border: 1px solid black; padding: 8px;">R03</th>
+      <th style="border: 1px solid black; padding: 8px;">R06</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid black; padding: 8px;">Count</td>
+      <td style="border: 1px solid black; padding: 8px;">2106</td>
+      <td style="border: 1px solid black; padding: 8px;">2106</td>
+      <td style="border: 1px solid black; padding: 8px;">2106</td>
+      <td style="border: 1px solid black; padding: 8px;">2106</td>
+      <td style="border: 1px solid black; padding: 8px;">2106</td>
+      <td style="border: 1px solid black; padding: 8px;">2106</td>
+      <td style="border: 1px solid black; padding: 8px;">2106</td>
+      <td style="border: 1px solid black; padding: 8px;">2106</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid black; padding: 8px;">Mean</td>
+      <td style="border: 1px solid black; padding: 8px;">5.03</td>
+      <td style="border: 1px solid black; padding: 8px;">3.90</td>
+      <td style="border: 1px solid black; padding: 8px;">3.88</td>
+      <td style="border: 1px solid black; padding: 8px;">29.92</td>
+      <td style="border: 1px solid black; padding: 8px;">8.85</td>
+      <td style="border: 1px solid black; padding: 8px;">0.59</td>
+      <td style="border: 1px solid black; padding: 8px;">5.51</td>
+      <td style="border: 1px solid black; padding: 8px;">2.90</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid black; padding: 8px;">Std Dev</td>
+      <td style="border: 1px solid black; padding: 8px;">2.74</td>
+      <td style="border: 1px solid black; padding: 8px;">2.13</td>
+      <td style="border: 1px solid black; padding: 8px;">2.38</td>
+      <td style="border: 1px solid black; padding: 8px;">15.59</td>
+      <td style="border: 1px solid black; padding: 8px;">5.61</td>
+      <td style="border: 1px solid black; padding: 8px;">1.09</td>
+      <td style="border: 1px solid black; padding: 8px;">6.43</td>
+      <td style="border: 1px solid black; padding: 8px;">2.42</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid black; padding: 8px;">Min</td>
+      <td style="border: 1px solid black; padding: 8px;">0</td>
+      <td style="border: 1px solid black; padding: 8px;">0</td>
+      <td style="border: 1px solid black; padding: 8px;">0</td>
+      <td style="border: 1px solid black; padding: 8px;">0</td>
+      <td style="border: 1px solid black; padding: 8px;">0</td>
+      <td style="border: 1px solid black; padding: 8px;">0</td>
+      <td style="border: 1px solid black; padding: 8px;">0</td>
+      <td style="border: 1px solid black; padding: 8px;">0</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid black; padding: 8px;">25% Percentile</td>
+      <td style="border: 1px solid black; padding: 8px;">3.00</td>
+      <td style="border: 1px solid black; padding: 8px;">2.34</td>
+      <td style="border: 1px solid black; padding: 8px;">2.00</td>
+      <td style="border: 1px solid black; padding: 8px;">19.00</td>
+      <td style="border: 1px solid black; padding: 8px;">5.00</td>
+      <td style="border: 1px solid black; padding: 8px;">0</td>
+      <td style="border: 1px solid black; padding: 8px;">1.00</td>
+      <td style="border: 1px solid black; padding: 8px;">1.00</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid black; padding: 8px;">Median (50%)</td>
+      <td style="border: 1px solid black; padding: 8px;">4.99</td>
+      <td style="border: 1px solid black; padding: 8px;">3.67</td>
+      <td style="border: 1px solid black; padding: 8px;">3.50</td>
+      <td style="border: 1px solid black; padding: 8px;">26.90</td>
+      <td style="border: 1px solid black; padding: 8px;">8.00</td>
+      <td style="border: 1px solid black; padding: 8px;">0</td>
+      <td style="border: 1px solid black; padding: 8px;">4.00</td>
+      <td style="border: 1px solid black; padding: 8px;">2.00</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid black; padding: 8px;">75% Percentile</td>
+      <td style="border: 1px solid black; padding: 8px;">6.67</td>
+      <td style="border: 1px solid black; padding: 8px;">5.14</td>
+      <td style="border: 1px solid black; padding: 8px;">5.20</td>
+      <td style="border: 1px solid black; padding: 8px;">38.30</td>
+      <td style="border: 1px solid black; padding: 8px;">12.00</td>
+      <td style="border: 1px solid black; padding: 8px;">1</td>
+      <td style="border: 1px solid black; padding: 8px;">8.00</td>
+      <td style="border: 1px solid black; padding: 8px;">4.00</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid black; padding: 8px;">Max</td>
+      <td style="border: 1px solid black; padding: 8px;">17.34</td>
+      <td style="border: 1px solid black; padding: 8px;">14.46</td>
+      <td style="border: 1px solid black; padding: 8px;">16.00</td>
+      <td style="border: 1px solid black; padding: 8px;">161.00</td>
+      <td style="border: 1px solid black; padding: 8px;">54.83</td>
+      <td style="border: 1px solid black; padding: 8px;">9</td>
+      <td style="border: 1px solid black; padding: 8px;">45.00</td>
+      <td style="border: 1px solid black; padding: 8px;">15.00</td>
+    </tr>
+  </tbody>
+</table>
+
+
+            <h3 style="background-color:#C59560; display:inline-block">DAILY | WEEKLY | MONTHLY SALES TREND</h3>
+            <li>The daily sales line graph shows fluctuations and spikes over time. N02BE and N05B have sharp peaks, which could relate to seasons, health events, or new treatments.</li>
+            <li>Weekly and monthly graphs smooth noise and reveal clear cyclical or seasonal patterns, such as winter sales increases.</li>
+              <div class="gallery-container">
+                <button class="toggle-button">Show Screenshots</button>
+                <div class="screenshots">
+                  <img src="images/output.png" alt="Screenshot 1">
+                  <img src="images/output2.png" alt="Screenshot 2">
+                  <img src="images/output3.png" alt="Screenshot 2">
+                </div>
+              </div>
+              
+              <h3 style="background-color:#DBE4C9; display:inline-block">SALES DISTRIBUTION HISTOGRAMS</h3>
+              <li>These show how sales values spread for each drug type. Most have many low-sale days and few high-sale days (spikes/outliers).</li>
+              <li>N02BE and N05B show the widest sales range, confirming their dominance in sales.</li>
+              <div class="gallery-container">
+                <button class="toggle-button">Show Screenshots</button>
+                <div class="screenshots">
+                  <img src="images/daily m01ab.png" alt="Screenshot 1">
+                  <img src="images/daily m01ae.png" alt="Screenshot 1">
+                  <img src="images/daily n02ba.png" alt="Screenshot 1">
+                  <img src="images/daily n02be.png" alt="Screenshot 1">
+                  <img src="images/daily n05b.png" alt="Screenshot 1">
+                  <img src="images/daily n05c.png" alt="Screenshot 1">
+                  <img src="images/daily r03.png" alt="Screenshot 1">
+                  <img src="images/daily r06.png" alt="Screenshot 1">
+                </div>
+              </div>
+              <h3 style="background-color:#FE4F2D; display:inline-block">SALES DISTRIBUTION HISTOGRAMS</h3>
+              <li>Show how sales of categories relate. Similar drug types (e.g., anti-inflammatories) tend to have positive correlations, meaning their sales often rise and fall together.</li>
+              <li>Monthly data shows stronger correlations since it reflects broader trends, while daily data is more variable.</li>
+              <div class="gallery-container">
+                <button class="toggle-button">Show Screenshots</button>
+                <div class="screenshots">
+                  <img src="images/heatmap1.png" alt="Screenshot 1">
+                  <img src="images/heatmap2.png" alt="Screenshot 1">
+                  <img src="images/heatmap3.png" alt="Screenshot 1">
+                </div>
+              </div>
+            
+              <h3 style="background-color:#31511E; display:inline-block">SALES DISTRIBUTION HISTOGRAMS</h3>
+              <li>Boxplots show sales distribution for M01AB by weekday. Sales medians are similar across days, but weekends and Mondays show more variation and outliers, possibly due to prescription refill behaviors.</li>
+              <div class="gallery-container">
+                <button class="toggle-button">Show Screenshots</button>
+                <div class="screenshots">
+                  <img src="images/boxplot.png" alt="Screenshot 1">
+                </div>
+              </div>
+              <h3 style="background-color:#1230AE; display:inline-block">AVERAGE MONTHLY SALE</h3>
+              <li>This line plot shows how average sales for each category change month-by-month in a year. For example, N02BE peaks towards year-end, likely reflecting increased illness or demand.</li>
+              <div class="gallery-container">
+                <button class="toggle-button">Show Screenshots</button>
+                <div class="screenshots">
+                  <img src="images/average sales.png" alt="Screenshot 1">
+                </div>
+              </div>
+              <h3 style="background-color:#FFAAAA; display:inline-block">HOURLY SALES HEATMAP</h3>
+              <li>Shows average sales by hour for each drug category. The peak sales hours for N02BE and N05B are visible, but the hour labels (like 190, 248) appear to be indices or cumulative counts, not real clock hours. Cleaning or mapping these to real times would improve interpretation.</li>
+               <div class="gallery-container">
+                <button class="toggle-button">Show Screenshots</button>
+                <div class="screenshots">
+                  <img src="images/hourly heatmap.png" alt="Screenshot 1">
+                </div>
+              </div>
+              <h2 style="background-color:#088395; display:inline-block">OVERALL SUMMARY</h2>
+              <li>The dominant drugs fluctuate with clear seasonal and cyclical patterns, which are important for stock management and marketing.</li>
+              <li>Correlations reflect therapeutic uses and patient behavior.</li>
+              <li>Understanding weekday and hourly patterns can help optimize staffing, stock levels, and sales strategies.</li>
+              <h1 style="text-align:center; background-color:black;color:white">DATA CLEANING AND PREPROCESSING</h2>
+
+
+
+      </div>
+
+
+      <!-- day-2 end -->
+
+
+      <div class="day-3" id="day-3">day3</div>
+      <div class="day-4" id="day-4">day4</div>
+      <div class="day-5" id="day-5">day5</div>
+      <div class="day-6" id="day-6">day6</div>
+      <div class="day-7" id="day-7">day7</div>
+      <div class="day-8" id="day-8">day8</div>
+
+    </div> <!-- end of main-content -->
+  </div> <!-- end of timeline-container -->
+
+  <script src="script.js"></script>
+
+</body>
+</html>

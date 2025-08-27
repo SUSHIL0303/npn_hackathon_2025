@@ -1,0 +1,436 @@
+  @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&family=Lexend:wght@100..900&family=Lilita+One&family=Maven+Pro:wght@400..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&family=Rubik:ital,wght@0,300..900;1,300..900&family=Special+Gothic+Expanded+One&family=Truculenta:opsz,wght@12..72,100..900&display=swap');
+
+  body {
+    margin: 0;
+    background: #fff;
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    color: #111;
+    background-size: 40px 40px;
+  }
+  /*------------------------------section 1------------------------------*/
+
+  .logo {
+    font-size: 50px;
+    font-family: 'Excon', sans-serif;
+    word-spacing: 20px;
+    text-align: center;
+    letter-spacing: 30px;
+
+  }
+
+#about-npn {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, grey 1px, transparent 1px),
+    linear-gradient(to bottom, grey 1px, transparent 1px);
+  overflow: hidden;
+  background-color: #dfb14d;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  min-height: 400px; /* <-- Set fixed or min-height */
+  position: relative;
+}
+#about-npn .ctsbuilding {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 80%;
+}
+  img {
+    max-width: 100%;
+    border-radius: 1rem;
+    cursor: pointer;
+  }
+
+  .span-topic {
+  color: white;
+}
+
+.image-container {
+  display: flex;
+  gap: 1rem;
+  max-width: 1000px;
+  width: calc(100% - 100px);
+  margin-inline: auto;
+  padding: 0 1rem;
+  overflow: hidden;
+  align-items: center;
+  justify-content: center;
+}
+
+.npn-program {
+  font-family: 'Excon', sans-serif;
+  font-size: clamp(30px, 5vw, 40px);
+  font-weight: 900;
+  color: white;
+  position: absolute;
+  z-index: -20;
+}
+
+/* Panels */
+.image-container .image {
+  background-color: #000;
+  position: relative;
+  width: 100px; /* collapsed width */
+  height: 400px;
+  -ms-overflow-style: none;  /* for Internet Explorer and Edge */
+  scrollbar-width: none;  /* for Firefox */
+  transition: width 0.5s cubic-bezier(0.05, 0.61, 0.41, 0.95);
+  color: white;
+  font-family: "IBM Plex Sans Arabic", sans-serif;
+  font-style: normal;
+  font-size: 20px;
+  padding: 30px;
+   overflow: hidden;  /* <-- THIS MAKES CONTENT STAY INSIDE */
+}
+
+/* shorter panels for even children */
+.image-container .image:nth-child(2n) {
+  height: 300px;
+}
+
+/* Expanded state */
+.image-container .image.active {
+  width: 100%;
+}
+
+/* Inside content (paragraphs) - hidden by default */
+.image-container .image p {
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.image-container .image.active p {
+  opacity: 1;
+  transform: none;
+}
+
+/* Vertical label in collapsed state */
+.image-container .image > span {
+  position: absolute;
+  inset: 0; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Excon', sans-serif;
+  font-size: 20px;
+  color: white;
+  writing-mode:sideways-lr;
+  text-orientation: mixed;
+  letter-spacing: 0.3em;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+/* 
+#about-npn.active .ctsbuilding {
+  transform: translateY(0);
+/* Optional: to hide on shrink (small screens) */
+@media (max-width: 2000px) {
+  #about-npn .ctsbuilding {
+    transform: translateY(100%);
+  }
+}
+
+/* Hide label when expanded */
+.image-container .image.active > span {
+  opacity: 0;
+}
+
+.image-container .image.active p{
+  max-height: 300px;
+}
+.image-container .active span {
+  transform: scale(1);
+}
+  /*------------------------------section 2------------------------------*/
+  /* Grid container */
+  .grid-container {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 10px;
+    margin: 70px auto 30px auto;
+    max-width: 1500px;
+    width: 80vw;
+  }
+
+  .grid-container a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  /* Grid boxes */
+  .grid-box {
+    min-height: 200px;
+    background: #fff;
+    border: 1px solid black;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding-bottom: 24px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: opacity 0.3s ease;
+  }
+
+  /* Hover dimming */
+  .grid-container:hover .grid-box {
+    opacity: 0.4;
+  }
+
+  .grid-container .grid-box:hover {
+    opacity: 1;
+    z-index: 10;
+  }
+
+  /* Ensure active box overrides dimming */
+  .grid-box.active {
+    opacity: 1 !important;
+    z-index: 10;
+  }
+
+  .main-text {
+    font-size: 3.2rem;
+    font-weight: 900;
+    color: #333;
+    text-align: center;
+    font-family: 'Excon', sans-serif;
+  }
+
+  .label {
+    bottom: 12px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 1.02rem;
+    color: #888;
+    letter-spacing: 1px;
+    margin-top: 10px;
+  }
+
+  .outcome {
+    color: #e55d13;
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+  }
+
+  .grid-box .info-panel p {
+    margin: 0;
+    padding: 0;
+    display: inline;
+  }
+
+  /* Info panel (hidden by default) */
+  .info-panel {
+    max-height: 0;
+    overflow: hidden;
+    background: #f9f9f9;
+    color: #333;
+    font-size: 1rem;
+    padding: 0 16px;
+    transition: max-height 0.4s ease, padding 0.4s ease, opacity 0.4s ease;
+    box-sizing: border-box;
+    text-align: center;
+    border-top: 1px solid #ddd;
+    margin-top: 12px;
+    opacity: 0;
+
+  }
+
+  .info-panel a:not(.special) {
+    color: black;
+  }
+
+  .info-panel a.special {
+    color: #ffae00;
+  }
+
+
+  #info1{
+    background-color: #0b7eae;
+    font-family: 'Excon', sans-serif;
+    color: white;
+    word-spacing: 5px;
+  }
+
+  #info2{
+    background-color: #e35151;
+    font-family: 'Excon', sans-serif;
+    color: white;
+    word-spacing: 5px;
+  }
+
+  #info3{
+    background-color: #50b68b;
+    font-family: 'Excon', sans-serif;
+    color: white;
+    word-spacing: 5px;
+  }
+
+  #info4{
+    background-color: #357e5f;
+    font-family: 'Excon', sans-serif;
+    color: white;
+    word-spacing: 5px;
+  }
+
+  #info5{
+    background-color: #000000;
+    font-family: 'Excon', sans-serif;
+    color: white;
+    word-spacing: 5px;
+  }
+
+  #info6{
+    background-color: #1c0159;
+    font-family: 'Excon', sans-serif;
+    color: white;
+    word-spacing: 5px;
+  }
+
+  #info7{
+    background-color: #ff764f;
+    font-family: 'Excon', sans-serif;
+    color: white;
+    word-spacing: 5px;
+  }
+
+  #info8{
+    background-color: #ffae00;
+    font-family: 'Excon', sans-serif;
+    color: white;
+    word-spacing: 5px;
+  }
+  /* Show info panel when active */
+  .grid-box.active .info-panel {
+    max-height: 150px;
+    padding: 12px 16px;
+    opacity: 1;
+  }
+
+  /* Responsive */
+  /* Responsive */
+  @media (max-width: 900px) {
+    .grid-container {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: auto; /* let rows grow based on content */
+    }
+    .grid-box {
+      min-height: 170px; /* base height for closed box */
+      font-size: 1.4rem;
+      /* Allow box to expand with info-panel */
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start; /* so info-panel pushes down */
+    }
+  }
+
+
+
+  
+
+  @media (max-width: 550px) {
+    .logo{
+      font-size: 40px;
+      letter-spacing: 10px;
+      text-align: center;
+    }
+    .grid-container {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto; /* auto to adjust height dynamically */
+      margin-top: 12px;
+    }
+    .grid-box {
+      min-height: 140px;
+      font-size: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+    /* ---------- IMAGE CONTAINER FIX ---------- */
+.image-container {
+  flex-direction: column;
+  width: 100%;              /* make container full width */
+  gap: 1rem;
+  align-items: stretch;
+  padding: 0;               /* remove any inline padding */
+  margin: 0 auto;
+  box-sizing: border-box;
+  overflow-x: hidden;       /* prevent accidental scroll */
+}
+
+.image-container .image {
+    position: relative;
+    width: 100%;          /* full width */
+    height: 220px;        /* ✅ fixed equal height for all */
+    overflow: hidden;
+    transition: none;     /* disable expansion animation */
+    font-size: 14px;
+    box-sizing: border-box;
+  }
+
+  .image-container .image.active {
+    height: 220px;        /* same as collapsed */
+  }
+
+
+/* Expanded state stretches vertically */
+.image-container .image.active {
+  height: 400px;            /* adjust as needed */
+}
+
+/* Vertical label stays at top center */
+.image-container .image > span {
+  writing-mode: horizontal-tb;
+  font-size: 20px;
+  text-align: center;
+  padding-top: 10px;
+}
+
+/* Show paragraph content when expanded */
+.image-container .image p {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  position: relative;
+  padding: 10px;
+}
+
+.image-container .image.active p {
+  opacity: 1;
+}
+
+/* Optional: hide first image */
+.image-container .image:first-child {
+  display: none;
+}
+
+  /* Info panel (same as before) */
+  .grid-box .info-panel {
+    max-height: 0;
+    overflow: hidden;
+    background: #f9f9f9;
+    color: #333;
+    font-size: 1rem;
+    padding: 0 16px;
+    transition: max-height 0.4s ease, padding 0.4s ease, opacity 0.4s ease;
+    box-sizing: border-box;
+    text-align: center;
+    border-top: 1px solid #ddd;
+    margin-top: 12px;
+    opacity: 0;
+  }
+
+  .grid-box.active .info-panel {
+    max-height: 300px; /* increase for mobile */
+    padding: 12px 16px;
+    opacity: 1;
+  }
+  }
